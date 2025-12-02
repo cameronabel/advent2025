@@ -3,17 +3,22 @@
 import sys
 
 def brute_force(puzzle_input):
-    rotation_direction = {'R': 1, 'L': -1}
     dial = 50
     password = 0
     for line in puzzle_input:
-        direction, magnitude = line[0], line[1:]
-        magnitude = int(magnitude)
-        vector = rotation_direction[direction]
-        dial = (dial + vector * magnitude) % 100
+        movement = parse_line(line)
+        dial = (dial + movement) % 100
         if dial == 0:
             password += 1
     return password
+
+
+def parse_line(line):
+    rotation_direction = {'R': 1, 'L': -1}
+    direction, magnitude = line[0], line[1:]
+    magnitude = int(magnitude)
+    vector = rotation_direction[direction]
+    return vector * magnitude
 
 
 def main():
